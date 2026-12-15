@@ -70,3 +70,14 @@ create  table couriers (
 
 
 
+        -- update and delete from tables rows
+
+update deliveries set description='produite 40', amount = 100, status= 'pending', delivery_date='2026-10-03', courier_id =6
+where id = 1;
+
+delete from  deliveries where id in (2,3,4,5,6,7,8,9,10);
+
+
+
+select * from couriers;
+select  * from deliveries;
