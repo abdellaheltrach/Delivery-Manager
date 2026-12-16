@@ -26,11 +26,11 @@ CREATE TABLE deliveries(
 -- insert data in tables
      INSERT INTO couriers  VALUES
         (1,'abdellah','0623423490','car','new here!'),
-        (2,'hamza','0623423430','moto','new here!'),
+        (2,'hamza','0623423430','motorcycle','new here!'),
         (3,'kahlid','0623423690','car','new here!'),
-        (4,'ayman','0623423480','moto','new here!'),
+        (4,'ayman','0623423480','motorcycle','new here!'),
         (5,'achraf','0623679490','car','new here!'),
-        (6,'housni','0623445490','moto','new here!');
+        (6,'housni','0623445490','motorcycle','new here!');
 
 INSERT INTO deliveries (order_reference, description, amount, status, delivery_date, courier_id) VALUES
     ('CMD-2026-0001', 'produit 01', 420.00, 'delivered', '2026-01-02', 1),
