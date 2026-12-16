@@ -25,12 +25,12 @@ CREATE TABLE deliveries(
  
 -- insert data in tables
      INSERT INTO couriers  VALUES
-        (1,'abdellah','0623423490','car','new here!'),
-        (2,'hamza','0623423430','motorcycle','new here!'),
-        (3,'kahlid','0623423690','car','new here!'),
-        (4,'ayman','0623423480','motorcycle','new here!'),
-        (5,'achraf','0623679490','car','new here!'),
-        (6,'housni','0623445490','motorcycle','new here!');
+        (1,'abdellah eltrach','0623423490','car','new here!'),
+        (2,'hamza elfssioui','0623423430','motorcycle','new here!'),
+        (3,'kahlid bouanani','0623423690','car','new here!'),
+        (4,'ayman laoudi','0623423480','motorcycle','new here!'),
+        (5,'achraf ghani','0623679490','car','new here!'),
+        (6,'housni ouchad','0623445490','motorcycle','new here!');
 
 INSERT INTO deliveries (order_reference, description, amount, status, delivery_date, courier_id) VALUES
     ('CMD-2026-0001', 'produit 01', 420.00, 'delivered', '2026-01-02', 1),
@@ -93,7 +93,7 @@ select * from deliveries where delivery_date BETWEEN '2026-05-01' and '2026-05-3
 SELECT * FROM deliveries WHERE courier_id = 2;
  
 -- find deliveries where description contains a word
-SELECT * FROM deliveries WHERE description LIKE '%produit 1%';
+SELECT * FROM deliveries WHERE description LIKE '%1_';
  
  
 -- show deliveries ordered by date or by amount
