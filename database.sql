@@ -30,7 +30,9 @@ CREATE TABLE deliveries(
         (3,'kahlid bouanani','0623423690','car','new here!'),
         (4,'ayman laoudi','0623423480','motorcycle','new here!'),
         (5,'achraf ghani','0623679490','car','new here!'),
-        (6,'housni ouchad','0623445490','motorcycle','new here!');
+        (6,'housni ouchad','0623445490','motorcycle','new here!'),
+        (7,'nidal bari','0623423490','car','new here!');
+
 
 INSERT INTO deliveries (order_reference, description, amount, status, delivery_date, courier_id) VALUES
     ('CMD-2026-0001', 'produit 01', 420.00, 'delivered', '2026-01-02', 1),
