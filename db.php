@@ -8,7 +8,6 @@ try {
     $db = new PDO($dsn, $user, $pass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
-    echo "you are connected";
 } catch (\Throwable $th) {
-    echo "ur not connected: " . $th->getMessage();
-}
+    die("You are not connected: " . $th->getMessage());
+    } 
