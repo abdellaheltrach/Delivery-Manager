@@ -3,9 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>New delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-sky-50 px-4 py-10">
+
+    <div class="mx-auto max-w-2xl">
+
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-slate-800">New delivery</h1>
+            <p class="mt-1 text-slate-500">Fill in the form to register a delivery.</p>
+        </div>
+
+        <!-- Card -->
+        <div class="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-100 sm:p-8">
+
+            <!-- Fake message (later: it will come from PHP) -->
+            <div class="mb-6 rounded-lg border-l-4 border-green-500 bg-green-50 p-4 text-sm font-medium text-green-800">
+                Delivery saved successfully!
+            </div>
+
+            <form method="POST" action="index.php" class="space-y-5">
+
+                <!-- Order reference -->
+                <div>
+                    <label for="order_reference" class="mb-1.5 block text-sm font-semibold text-slate-700">Order reference</label>
+                    <input type="text" id="order_reference" name="order_reference" maxlength="50"
+                           placeholder="CMD-2026-0032" required
+                           class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label for="description" class="mb-1.5 block text-sm font-semibold text-slate-700">Description</label>
+                    <textarea id="description" name="description" rows="3"
+                              placeholder="What is in the order?" required
+                              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"></textarea>
+                </div>
+
+                <!-- Amount + Date -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="amount" class="mb-1.5 block text-sm font-semibold text-slate-700">Amount (DH)</label>
+                        <input type="number" id="amount" name="amount" step="0.01" min="0.01"
+                               placeholder="0.00" required
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                    </div>
+                    <div>
+                        <label for="delivery_date" class="mb-1.5 block text-sm font-semibold text-slate-700">Delivery date</label>
+                        <input type="date" id="delivery_date" name="delivery_date" required
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                    </div>
+                </div>
+
+                <!-- Status + Courier -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="status" class="mb-1.5 block text-sm font-semibold text-slate-700">Status</label>
+                        <select id="status" name="status"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                            <option value="pending">Pending</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="courier_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Courier</label>
+                        <select id="courier_id" name="courier_id" required
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                            <option value="">-- Choose a courier --</option>
+                            <!-- Fake couriers (later: they will come from the database) -->
+                            <option value="1">Abdellah Eltrach (car)</option>
+                            <option value="2">Hamza Elfssioui (motorcycle)</option>
+                            <option value="3">Khalid Bouanani (car)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <button type="submit"
+                        class="w-full rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white shadow-md transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+                    Save the delivery
+                </button>
+            </form>
+        </div>
+
+        <p class="mt-6 text-center text-sm text-slate-400">Delivery Service &middot; delivery_service database</p>
+    </div>
+
 </body>
 </html>
