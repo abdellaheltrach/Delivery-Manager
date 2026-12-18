@@ -1,7 +1,80 @@
 <?php
  require "db.php";
- $courier_id='';
- $status = "pending";
+
+$message = "";
+$messageType = "";
+$order_reference = "";
+$description = "";
+$amount = "";
+$delivery_date = date("Y-m-d");  
+$status = "pending";
+$courier_id = "";
+
+
+if ($_SERVER['REQUEST_METHOD']==='POST') {
+    $order_reference = trim($_POST["order_reference"]);
+    $description     = trim($_POST["description"]);
+    $amount          = $_POST["amount"];
+    $delivery_date   = $_POST["delivery_date"];
+    $status          = $_POST["status"];
+    $courier_id      = $_POST["courier_id"];
+
+
+
+    if ($order_reference == "" || $description == "" || $amount == "" || $delivery_date == "" || $courier_id == "") {
+        $message = "Please fill in all the fields.";
+        $messageType = "error";
+    } elseif (!is_numeric($amount) || $amount <= 0) {
+        $message = "The amount must be greater than 0.";
+        $messageType = "error";
+    } elseif ($status != "pending" && $status != "delivered") {
+        $message = "Invalid status.";
+        $messageType = "error";
+    } else {
+        try {
+            $slq="INSERT INTO deliveries (order_reference, description, amount, status, delivery_date, courier_id)
+                    VALUES (:order_reference, :description, :amount, :status, :delivery_date, :courier_id)";
+
+                    $prased_sql= $db->prepare($slq);
+                    $prased_sql->execute([
+                                        ":order_reference" => $order_reference,
+                ":description"     => $description,
+                ":amount"          => $amount,
+                ":status"          => $status,
+                ":delivery_date"   => $delivery_date,
+                ":courier_id"      => $courier_id
+                ]);
+
+
+            $message = "Delivery " . $order_reference . " saved successfully!";
+            $messageType = "success";
+ 
+            $order_reference = "";
+            $description = "";
+            $amount = "";
+            $delivery_date = date("Y-m-d");
+            $status = "pending";
+            $courier_id = "";
+
+
+
+        } catch (PDOException $e) {
+            $message = "Error: the delivery was not saved.";
+            $messageType = "error";
+            }
+    }
+
+    
+
+
+
+}
+
+
+
+
+
+
  //read couriers from db
 $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 ?>
