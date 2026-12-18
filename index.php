@@ -1,3 +1,9 @@
+<?php
+ require "db.php";
+ //read couriers from db
+$couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,6 +34,7 @@
             <div class="mb-6 rounded-lg border-l-4 border-green-500 bg-green-50 p-4 text-sm font-medium text-green-800">
                 Delivery saved successfully!
             </div>
+
 
             <form method="POST" action="index.php" class="space-y-5">
 
