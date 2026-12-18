@@ -123,7 +123,7 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
                     <label for="order_reference" class="mb-1.5 block text-sm font-semibold text-slate-700">Order reference</label>
                     <input type="text" id="order_reference" name="order_reference" maxlength="50"
                             placeholder="CMD-2026-0032" required
-                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-2 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                             value="<?php echo $order_reference; ?>">
                 </div>
 
