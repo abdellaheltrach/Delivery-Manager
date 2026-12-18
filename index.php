@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
             }
     }
 
-    
+
 
 
 
@@ -105,10 +105,15 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
         <!-- Card -->
         <div class="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-100 sm:p-8">
 
-            <!-- Fake message (later: it will come from PHP) -->
-            <div class="mb-6 rounded-lg border-l-4 border-green-500 bg-green-50 p-4 text-sm font-medium text-green-800">
-                Delivery saved successfully!
-            </div>
+            <!-- message  -->
+            <?php if ($message != "") { ?>
+                <div class="mb-6 rounded-lg border-l-4 p-4 text-sm font-medium
+                    <?php echo $messageType == "success"
+                        ? "border-green-500 bg-green-50 text-green-800"
+                        : "border-red-500 bg-red-50 text-red-800"; ?>">
+                    <?php echo htmlspecialchars($message); ?>
+                </div>
+            <?php } ?>
 
 
             <form method="POST" action="index.php" class="space-y-5">
@@ -117,16 +122,19 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
                 <div>
                     <label for="order_reference" class="mb-1.5 block text-sm font-semibold text-slate-700">Order reference</label>
                     <input type="text" id="order_reference" name="order_reference" maxlength="50"
-                           placeholder="CMD-2026-0032" required
-                           class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                            placeholder="CMD-2026-0032" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                            value="<?php echo $order_reference; ?>">
                 </div>
 
                 <!-- Description -->
                 <div>
                     <label for="description" class="mb-1.5 block text-sm font-semibold text-slate-700">Description</label>
                     <textarea id="description" name="description" rows="3"
-                              placeholder="What is in the order?" required
-                              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"></textarea>
+          placeholder="What is in the order?" required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+          <?php echo htmlspecialchars($description); ?>
+        </textarea>
                 </div>
 
                 <!-- Amount + Date -->
@@ -135,12 +143,14 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
                         <label for="amount" class="mb-1.5 block text-sm font-semibold text-slate-700">Amount (DH)</label>
                         <input type="number" id="amount" name="amount" step="0.01" min="0.01"
                                placeholder="0.00" required
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                               value="<?php echo htmlspecialchars($amount); ?>">
                     </div>
                     <div>
                         <label for="delivery_date" class="mb-1.5 block text-sm font-semibold text-slate-700">Delivery date</label>
                         <input type="date" id="delivery_date" name="delivery_date" required
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                               value="<?php echo htmlspecialchars($delivery_date); ?>">
                     </div>
                 </div>
 
