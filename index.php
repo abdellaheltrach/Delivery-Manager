@@ -1,5 +1,7 @@
 <?php
  require "db.php";
+ $courier_id='';
+ $status = "pending";
  //read couriers from db
 $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -75,8 +77,8 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
                         <label for="status" class="mb-1.5 block text-sm font-semibold text-slate-700">Status</label>
                         <select id="status" name="status"
                                 class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                            <option value="pending">Pending</option>
-                            <option value="delivered">Delivered</option>
+                            <option value="pending" <?php if ($status == "pending") echo "selected"; ?>>Pending</option>
+                            <option value="delivered" <?php if ($status == "delivered") echo "selected"; ?>>Delivered</option>
                         </select>
                     </div>
                     <div>
@@ -84,10 +86,16 @@ $couriers = $db->query("SELECT id, name, vehicle_type FROM couriers ORDER BY nam
                         <select id="courier_id" name="courier_id" required
                                 class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
                             <option value="">-- Choose a courier --</option>
-                            <!-- Fake couriers (later: they will come from the database) -->
-                            <option value="1">Abdellah Eltrach (car)</option>
-                            <option value="2">Hamza Elfssioui (motorcycle)</option>
-                            <option value="3">Khalid Bouanani (car)</option>
+                            
+
+
+                            <?php foreach($couriers as $courier) {?>
+                            <option value="<?php echo  $courier['id']?>">
+                                <?php echo $courier['name']?>(<?php echo $courier["vehicle_type"]; ?>)
+                            </option>
+
+
+                            <?php } ?>
                         </select>
                     </div>
                 </div>
